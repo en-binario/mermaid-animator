@@ -23,6 +23,19 @@ npm run test:integration
 
 Architecture rules enforced by lint: `packages/core` imports nothing from VS Code, Node.js or DOM-oriented packages. The web-host bundle fails to build if it imports a Node.js built-in.
 
+## Licensing of Contributions
+
+Mermaid Animator is licensed under the [MIT License](LICENSE). By submitting a pull request, issue patch, documentation
+edit, or other contribution to this repository, you agree that:
+
+1. **Inbound = Outbound:** Your contribution is licensed under the repository's [MIT License](LICENSE) (consistent with
+   the GitHub Terms of Service, *Contributions Under Repository License*), without additional restrictions.
+2. **Authority to Contribute:** The contribution is your own original work (or properly licensed third-party material
+   compatible with MIT), and you have the legal right and any required employer authorization to grant these rights.
+3. **Third-Party Dependencies and Assets:** Do not submit proprietary, confidential, or incompatible-license (for example,
+   pure GPL/AGPL) code or assets. Run `npm run build` whenever runtime dependencies change so
+   `packages/extension/ThirdPartyNotices.txt` stays up to date and passes `npm run check`.
+
 ## Commits
 
 - [Conventional Commits](https://www.conventionalcommits.org/) style subjects (`feat:`, `fix:`, `docs:`, `test:`, `build:`, `chore:`).

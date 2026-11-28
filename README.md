@@ -74,6 +74,9 @@ node scripts/gen-sequence-lexer.mjs                              # regenerate le
 4. Share: export a **GIF** and a **WebM** and play both; export an **animated SVG** and view it as an image (`<img>` in a Markdown preview or a browser); export the **HTML player**, open it with the network disabled and step through it; **Copy Link to Current Step**, close the panel and open the link — the same step appears.
 5. Update `packages/extension/CHANGELOG.md`.
 
-## Licence
+## License & Legal
 
-MIT. Bundled fonts (Inter, Source Serif 4) are under the SIL Open Font License 1.1; codicons under CC BY 4.0.
+- **License:** [MIT License](LICENSE) © 2026 Jhon Tapia - enbinario.com.
+- **Third-party notices & SBOM:** Bundled components (including Mermaid under MIT, Inter and Source Serif 4 under SIL OFL 1.1, `@vscode/codicons` under MIT / [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/legalcode), `elkjs` under EPL-2.0, `mediabunny` under MPL-2.0, and `dompurify` under Apache-2.0) are documented with full license texts in [packages/extension/ThirdPartyNotices.txt](packages/extension/ThirdPartyNotices.txt) and in the CycloneDX SBOM produced at release.
+- **Security & Privacy:** See [SECURITY.md](SECURITY.md) and [Accessibility and privacy](https://mermaid-animator.enbinario.com/docs/accessibility-and-privacy/).
+- **Trademarks & non-affiliation:** Mermaid, Mermaid.js, Mermaid Chart, Visual Studio Code, VS Code, Microsoft, GitHub, and Open VSX are trademarks or product names of their respective owners. Mermaid Animator is an independent open-source project by EnBinario and is not affiliated with, endorsed by, or sponsored by the Mermaid.js project, Mermaid Chart, or Microsoft. See [Legal and trademarks](https://mermaid-animator.enbinario.com/docs/legal/).

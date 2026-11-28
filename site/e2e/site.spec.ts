@@ -13,6 +13,8 @@ const ROUTES = [
   '/docs/authoring/sidecar-files/',
   '/docs/reference/settings/',
   '/docs/reference/commands/',
+  '/docs/accessibility-and-privacy/',
+  '/docs/legal/',
   '/docs/changelog/',
 ];
 

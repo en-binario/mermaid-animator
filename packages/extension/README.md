@@ -183,6 +183,17 @@ Steps are referenced by `#<number>`, `@step-id`, or the step's content or struct
 
 Every control is keyboard operable and labelled; each step is announced to screen readers ("Step 7 of 24. Gateway to Auth: verify token. In loop Retry, iteration 2 of 3."), and the transcript view offers the whole flow as text. High-contrast themes and reduced motion are honoured. The interface is available in English and Spanish.
 
-## Privacy
+## Privacy & Security
 
-Diagram content never leaves your machine. The animator makes no network requests, and exported HTML players and SVGs reference nothing outside themselves.
+- **No telemetry, no network requests.** Diagram content, file names, and paths never leave your machine. Mermaid Animator collects no analytics, usage metrics, or crash reports, and operates no backend servers.
+- **Offline exports.** Exported HTML players and SVGs are self-contained and reference nothing outside themselves.
+- **Workspace Trust.** In untrusted workspaces diagrams can be viewed and exported, while sidecar files (`.animator.json`) are never written.
+
+For local storage details, CSP isolation, and vulnerability reporting, see [Accessibility and privacy](https://mermaid-animator.enbinario.com/docs/accessibility-and-privacy/) and [SECURITY.md](https://github.com/en-binario/mermaid-animator/blob/master/SECURITY.md).
+
+## License & Legal
+
+- **License:** [MIT License](LICENSE) © 2026 Jhon Tapia - enbinario.com.
+- **Third-party notices:** Bundled libraries, fonts (Inter, Source Serif 4 under SIL OFL 1.1), icons (`@vscode/codicons` under MIT and [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/legalcode), distributed unmodified), `elkjs` (EPL-2.0), `mediabunny` (MPL-2.0), and `dompurify` (Apache-2.0) are documented in [ThirdPartyNotices.txt](ThirdPartyNotices.txt) (included in the VSIX).
+- **Disclaimer:** Mermaid Animator is provided **"AS IS"**, without warranty of any kind, as stated in the MIT License. You are responsible for reviewing exported files, sidecar files, and third-party diagram content before sharing or publishing them.
+- **Trademarks & non-affiliation:** Mermaid, Mermaid.js, Mermaid Chart, Visual Studio Code, VS Code, Microsoft, GitHub, Open VSX, and other product names belong to their respective owners. Mermaid Animator is an independent open-source project by EnBinario and is not affiliated with, endorsed by, or sponsored by the Mermaid.js project, Mermaid Chart, or Microsoft. See [Legal and trademarks](https://mermaid-animator.enbinario.com/docs/legal/).

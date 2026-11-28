@@ -191,14 +191,31 @@ async function writeNotices(results) {
     entries.push({ id: `${meta.name}@${meta.version}`, name: meta.name, version: meta.version, license, text: texts.join('\n\n').trim() || `Licensed under ${license}.` });
   }
   const unique = [...new Map(entries.map((e) => [e.id, e])).values()].sort((a, b) => a.id.localeCompare(b.id));
+  const elkVersions = unique.filter((e) => e.name === 'elkjs').map((e) => `v${e.version}`);
+  const mediabunnyVersion = unique.find((e) => e.name === 'mediabunny')?.version ?? '';
   const rule = '='.repeat(78);
   const body = [
     'Mermaid Animator — third-party notices',
     '',
-    'This extension bundles the software listed below. Each component is provided under its own licence,',
-    'reproduced in full. elkjs is used unmodified under the Eclipse Public License 2.0; its source is',
-    'available at https://github.com/kieler/elkjs. Mediabunny is used unmodified under the Mozilla Public',
-    `License 2.0; the source of the version shipped is available at https://github.com/Vanilagy/mediabunny/tree/v${unique.find((e) => e.name === 'mediabunny')?.version ?? ''}.`,
+    'Mermaid Animator is licensed under the MIT License (see LICENSE). This extension bundles the',
+    'third-party components listed below, each under its own licence reproduced in full:',
+    '',
+    `- elkjs (${elkVersions.join(', ')}): used unmodified under the Eclipse Public License 2.0`,
+    '  (EPL-2.0 elected where dual-licensed with GPL); source is available at',
+    '  https://github.com/kieler/elkjs.',
+    `- mediabunny (v${mediabunnyVersion}): used unmodified under the Mozilla Public License 2.0 (MPL-2.0);`,
+    `  the source of the version shipped is available at https://github.com/Vanilagy/mediabunny/tree/v${mediabunnyVersion}.`,
+    '- dompurify: used unmodified under the Apache License 2.0 (Apache-2.0 elected from',
+    '  MPL-2.0 OR Apache-2.0).',
+    '- @vscode/codicons: code/CSS under MIT (Copyright (c) Microsoft Corporation) and icon font/glyphs',
+    '  under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode), distributed unmodified',
+    '  and offered "as-is" (see CC-BY-4.0 Section 5 disclaimer of warranties); no Microsoft endorsement.',
+    '- @fontsource-variable/inter and @fontsource-variable/source-serif-4: bundled unmodified under the',
+    '  SIL Open Font License 1.1 (OFL-1.1); fonts are not sold by themselves and no Reserved Font Names',
+    '  are modified.',
+    '',
+    'Source-only repository files (excluded from the VSIX): OpenSpec workflow skill definitions in',
+    '.claude/skills/openspec-*/SKILL.md (MIT, https://github.com/Fission-AI/OpenSpec).',
     '',
     ...unique.map((e) => `${e.id} (${e.license})`),
     '',

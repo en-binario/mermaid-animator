@@ -19,7 +19,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'Reference',
-      items: ['reference/settings', 'reference/commands', 'accessibility-and-privacy'],
+      items: ['reference/settings', 'reference/commands', 'accessibility-and-privacy', 'legal'],
     },
     'changelog',
   ],
