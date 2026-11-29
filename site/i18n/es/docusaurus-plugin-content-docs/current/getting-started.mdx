@@ -1,0 +1,84 @@
+---
+title: Primeros pasos
+description: Instala Mermaid Animator y abre tu primer diagrama Mermaid animado desde Markdown, un archivo .mmd, el Explorador o la vista Diagramas Mermaid.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Primeros pasos
+
+## Instalar
+
+El identificador de la extensión es `enbinario.mermaid-animator`. Funciona en VS Code 1.95 o posterior, tanto en
+escritorio como en la web.
+
+<Tabs groupId="install">
+<TabItem value="vsix" label="VSIX" default>
+
+Descarga `mermaid-animator.vsix` desde las
+[versiones en GitHub](https://github.com/en-binario/mermaid-animator/releases); después abre en VS Code la vista
+**Extensiones**, haz clic en `⋯` y elige **Instalar desde VSIX…**, o ejecuta:
+
+```bash
+code --install-extension mermaid-animator.vsix
+```
+
+</TabItem>
+<TabItem value="marketplace" label="VS Code Marketplace">
+
+Cuando esté publicada, busca **Mermaid Animator** en la vista Extensiones o ejecuta:
+
+```bash
+code --install-extension enbinario.mermaid-animator
+```
+
+</TabItem>
+<TabItem value="openvsx" label="Open VSX">
+
+Para VSCodium y otros editores que usan [Open VSX](https://open-vsx.org): cuando esté publicada, busca
+**Mermaid Animator** en la vista Extensiones.
+
+</TabItem>
+</Tabs>
+
+## Abrir un diagrama
+
+| Dónde | Cómo |
+|---|---|
+| Markdown | Haz clic en **▶ Animar** encima de cualquier bloque ` ```mermaid ` |
+| Archivos `.mmd` / `.mermaid` | Haz clic en el botón ▶ de la barra de título del editor, o ejecuta **Mermaid Animator: Abrir vista previa animada en el lateral** (`Ctrl+K Alt+M`, `Cmd+K Alt+M` en macOS) |
+| Explorador | Haz clic derecho en un archivo `.md`, `.mdx`, `.mmd` o `.mermaid` → **Animar diagrama Mermaid** |
+| Varios diagramas en un archivo | **Animar todos los diagramas del archivo**, o cambia de diagrama desde la barra de herramientas del panel |
+| Todos los diagramas del área de trabajo | La vista **Diagramas Mermaid** en el Explorador |
+
+### La vista Diagramas Mermaid
+
+La vista **Diagramas Mermaid** en el Explorador enumera cada archivo con sus diagramas, por título, `@id` o primera
+línea, con un icono de tipo. Haz clic en un diagrama para animarlo; su menú contextual ofrece *Abrir el código fuente* y
+*Exportar…*, y la barra de título incluye *Filtrar por tipo de diagrama…* y *Actualizar diagramas*.
+
+Indexa los archivos indicados en
+[`mermaidAnimator.files.include`](reference/settings.md#mermaidanimator-files-include), respeta `files.exclude` y
+`search.exclude`, se actualiza al guardar archivos y se detiene tras
+[`mermaidAnimator.diagramsView.maxFiles`](reference/settings.md#mermaidanimator-diagramsview-maxfiles) archivos.
+
+## Tu primera animación
+
+1. Abre un archivo Markdown con un diagrama de secuencia y haz clic en **▶ Animar**. El panel se abre junto al editor
+   con el diagrama completo: ese es el paso 0, la vista general.
+2. Pulsa `Espacio` para reproducir, o `→` y `←` para avanzar o retroceder un paso. Arrastra la barra de progreso para
+   saltar a cualquier punto.
+3. Pulsa `T` para abrir la vista de topología y `S` para la vista dividida.
+4. Edita la etiqueta de un mensaje en el código fuente: el panel se redibuja y conserva tu paso.
+5. Pulsa `E` para exportar un GIF o un SVG animado.
+
+**¿Acabas de llegar?** *Ayuda → Primeros pasos* incluye el recorrido **Primeros pasos con Mermaid Animator**: abre un
+ejemplo, recórrelo paso a paso, cambia de vista, añade una anotación y expórtalo.
+
+## Siguientes pasos
+
+- Qué hace cada control: [Reproducir un diagrama](guide/playback.md) y [Atajos de teclado](guide/keyboard.md).
+- Cuenta una historia con [subtítulos y capítulos](guide/narrate-and-present.md#captions-and-chapters), y luego
+  [preséntala](guide/narrate-and-present.md#presentation).
+- Ajusta un diagrama concreto con [anotaciones](authoring/annotations.md).

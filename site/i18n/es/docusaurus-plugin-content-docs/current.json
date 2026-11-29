@@ -1,0 +1,18 @@
+{
+  "version.label": {
+    "message": "Actual",
+    "description": "The label for version current"
+  },
+  "sidebar.docs.category.Using the animator": {
+    "message": "Usar el animador",
+    "description": "The label for category 'Using the animator' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Authoring": {
+    "message": "Autoría",
+    "description": "The label for category 'Authoring' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Reference": {
+    "message": "Referencia",
+    "description": "The label for category 'Reference' in sidebar 'docs'"
+  }
+}

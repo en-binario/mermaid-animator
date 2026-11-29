@@ -1,0 +1,34 @@
+{
+  "title": {
+    "message": "Mermaid Animator",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Mermaid Animator",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Docs": {
+    "message": "Documentación",
+    "description": "Navbar item with label Docs"
+  },
+  "item.label.Annotations": {
+    "message": "Anotaciones",
+    "description": "Navbar item with label Annotations"
+  },
+  "item.label.Settings": {
+    "message": "Configuración",
+    "description": "Navbar item with label Settings"
+  },
+  "item.label.Changelog": {
+    "message": "Registro de cambios",
+    "description": "Navbar item with label Changelog"
+  },
+  "item.label.EnBinario": {
+    "message": "EnBinario",
+    "description": "Navbar item with label EnBinario"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}

@@ -19,6 +19,7 @@ on:
       - 'site/**'
       - 'packages/extension/package.json'
       - 'packages/extension/package.nls.json'
+      - 'packages/extension/package.nls.es.json'
       - 'packages/extension/CHANGELOG.md'
       - 'packages/extension/schemas/**'
       - 'packages/extension/media/icon.png'

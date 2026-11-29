@@ -11,10 +11,12 @@
     "generate": "node scripts/generate.mjs",
     "prestart": "npm run generate",
     "start": "docusaurus start",
+    "start:es": "docusaurus start --locale es",
     "prebuild": "npm run generate",
     "build": "docusaurus build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
+    "write-translations": "docusaurus write-translations",
     "typecheck": "npm run generate && tsc",
     "e2e": "playwright test"
   },

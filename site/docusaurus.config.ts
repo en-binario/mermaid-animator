@@ -24,6 +24,12 @@ const GENERATED_SOURCES: Record<string, string> = {
   'changelog.md': `${repo}/edit/master/packages/extension/CHANGELOG.md`,
 };
 
+const GENERATED_SOURCES_ES: Record<string, string> = {
+  'reference/settings.md': `${repo}/edit/master/packages/extension/package.nls.es.json`,
+  'reference/commands.md': `${repo}/edit/master/packages/extension/package.nls.es.json`,
+  'changelog.md': `${repo}/edit/master/packages/extension/CHANGELOG.md`,
+};
+
 const config: Config = {
   title: 'Mermaid Animator',
   tagline: 'Play the Mermaid diagrams already in your repository as elegant, navigable animations.',
@@ -33,6 +39,7 @@ const config: Config = {
   organizationName: 'en-binario',
   projectName: 'mermaid-animator',
   trailingSlash: true,
+  customFields: { extensionVersion: version },
 
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
@@ -42,7 +49,14 @@ const config: Config = {
     hooks: { onBrokenMarkdownLinks: 'throw' },
   },
 
-  i18n: { defaultLocale: 'en', locales: ['en'] },
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'es'],
+    localeConfigs: {
+      en: { label: 'English', htmlLang: 'en' },
+      es: { label: 'Español', htmlLang: 'es' },
+    },
+  },
 
   presets: [
     [
@@ -51,7 +65,15 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: 'docs',
-          editUrl: ({ docPath }) => GENERATED_SOURCES[docPath] ?? `${repo}/edit/master/site/docs/${docPath}`,
+          editUrl: ({ locale, docPath }) => {
+            if (locale === 'es') {
+              return (
+                GENERATED_SOURCES_ES[docPath] ??
+                `${repo}/edit/master/site/i18n/${locale}/docusaurus-plugin-content-docs/current/${docPath}`
+              );
+            }
+            return GENERATED_SOURCES[docPath] ?? `${repo}/edit/master/site/docs/${docPath}`;
+          },
           rehypePlugins: [rehypeTableRegion],
         },
         blog: false,
@@ -84,6 +106,7 @@ const config: Config = {
         { to: '/docs/changelog/', label: 'Changelog', position: 'left' },
         { href: 'https://enbinario.com', label: 'EnBinario', position: 'right' },
         { href: repo, label: 'GitHub', position: 'right' },
+        { type: 'localeDropdown', position: 'right' },
       ],
     },
     footer: {

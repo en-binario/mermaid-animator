@@ -2,32 +2,37 @@
 // of widening the page, and keyboard users can focus the region to scroll it (WCAG 2.1.1, axe
 // `scrollable-region-focusable`). No dependencies: a plain walk over the HAST tree.
 export default function rehypeTableRegion() {
-  return (tree) => {
-    walk(tree);
+  return (tree, file) => {
+    walk(tree, isSpanish(file));
   };
 }
 
-function walk(node) {
+function isSpanish(file) {
+  return /[\\/]i18n[\\/]es[\\/]/.test(file?.path ?? '');
+}
+
+function walk(node, spanish) {
   if (!Array.isArray(node.children)) return;
   node.children = node.children.map((child) => {
     if (child.type === 'element' && child.tagName === 'table') {
       return {
         type: 'element',
         tagName: 'div',
-        properties: { className: ['table-region'], role: 'region', tabIndex: 0, ariaLabel: label(child) },
+        properties: { className: ['table-region'], role: 'region', tabIndex: 0, ariaLabel: label(child, spanish) },
         children: [child],
       };
     }
-    walk(child);
+    walk(child, spanish);
     return child;
   });
 }
 
-/** "Table: <first header cell>", so screen readers can tell regions apart. */
-function label(table) {
+/** "Table: <first header cell>" (or "Tabla: …" in Spanish), so screen readers can tell regions apart. */
+function label(table, spanish) {
   const first = find(table, (n) => n.type === 'element' && n.tagName === 'th');
   const text = first ? textOf(first).trim() : '';
-  return text ? `Table: ${text}` : 'Table';
+  const prefix = spanish ? 'Tabla' : 'Table';
+  return text ? `${prefix}: ${text}` : prefix;
 }
 
 function find(node, test) {
